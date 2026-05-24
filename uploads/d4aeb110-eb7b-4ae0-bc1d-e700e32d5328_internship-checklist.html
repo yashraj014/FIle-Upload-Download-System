@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Prep Checklist — Yash</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0c0c0f;
+    --surface: #13131a;
+    --card: #18181f;
+    --border: #2a2a38;
+    --accent-dsa: #f97316;
+    --accent-backend: #3b82f6;
+    --accent-sql: #10b981;
+    --accent-extra: #a855f7;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --done-bg: #1a2a1a;
+    --done-border: #2a4a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  /* Header */
+  .header {
+    max-width: 900px;
+    margin: 0 auto 48px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+  }
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  .header h1 span { color: var(--accent-backend); }
+  .header-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .prog-item { flex: 1; min-width: 140px; }
+  .prog-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .prog-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  .prog-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .prog-count strong { color: var(--text); }
+
+  /* Section */
+  .section {
+    max-width: 900px;
+    margin: 0 auto 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .section-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+    background: var(--surface);
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* Group */
+  .group { margin-bottom: 16px; }
+  .group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+
+  /* Checklist item */
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+  .item:hover { border-color: #3a3a50; }
+  .item.checked {
+    background: var(--done-bg);
+    border-color: var(--done-border);
+  }
+  .item.checked .item-text { color: var(--muted); text-decoration: line-through; }
+
+  .checkbox {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+  .item.checked .checkbox {
+    border-color: #2a4a2a;
+    background: #2a4a2a;
+  }
+  .checkbox svg { display: none; }
+  .item.checked .checkbox svg { display: block; }
+
+  .item-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    flex: 1;
+  }
+  .item-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+  .tag-must { background: #3a1a0a; color: #f97316; }
+  .tag-imp { background: #1a2a3a; color: #60a5fa; }
+  .tag-nice { background: #1a1a2a; color: #a855f7; }
+  .tag-added { background: #1e1a2a; color: #c084fc; border: 1px solid #4a3a6a; }
+
+  /* Color theming per section */
+  .dsa .checkbox { border-color: #f9731640; }
+  .dsa .item:hover { border-color: #f9731640; }
+  .dsa .item.checked .checkbox { background: #3a2a0a; border-color: #f9731640; }
+  .dsa .item.checked { background: #1a1200; border-color: #2a2000; }
+
+  .backend .checkbox { border-color: #3b82f640; }
+  .backend .item:hover { border-color: #3b82f640; }
+  .backend .item.checked .checkbox { background: #0a1a3a; border-color: #3b82f640; }
+  .backend .item.checked { background: #060e1e; border-color: #0e1e3a; }
+
+  .sql .checkbox { border-color: #10b98140; }
+  .sql .item:hover { border-color: #10b98140; }
+  .sql .item.checked .checkbox { background: #0a2a1a; border-color: #10b98140; }
+  .sql .item.checked { background: #051208; border-color: #0a2a10; }
+
+  .extra .checkbox { border-color: #a855f740; }
+  .extra .item:hover { border-color: #a855f740; }
+  .extra .item.checked .checkbox { background: #1a0a2a; border-color: #a855f740; }
+  .extra .item.checked { background: #0d060e; border-color: #1e0e2a; }
+
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">// internship-prep-2026</div>
+  <h1>Backend Internship <span>Checklist</span></h1>
+  <div class="header-meta">
+    <span class="badge">DSA + Backend + SQL</span>
+    <span class="badge">IIT Patna → Industry</span>
+    <span class="badge">Target: 2026 Internship</span>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="prog-item">
+    <div class="prog-label">DSA</div>
+    <div class="prog-track"><div class="prog-fill" id="dsa-bar" style="background:#f97316; width:0%"></div></div>
+    <div class="prog-count"><strong id="dsa-done">0</strong> / <span id="dsa-total">0</span></div>
+  </div>
+  <div class="prog-item">
+    <div class="prog-label">Backend</div>
+    <div class="prog-track"><div class="prog-fill" id="backend-bar" style="background:#3b82f6; width:0%"></div></div>
+    <div class="prog-count"><strong id="backend-done">0</strong> / <span id="backend-total">0</span></div>
+  </div>
+  <div class="prog-item">
+    <div class="prog-label">SQL & DB</div>
+    <div class="prog-track"><div class="prog-fill" id="sql-bar" style="background:#10b981; width:0%"></div></div>
+    <div class="prog-count"><strong id="sql-done">0</strong> / <span id="sql-total">0</span></div>
+  </div>
+  <div class="prog-item">
+    <div class="prog-label">Extras</div>
+    <div class="prog-track"><div class="prog-fill" id="extra-bar" style="background:#a855f7; width:0%"></div></div>
+    <div class="prog-count"><strong id="extra-done">0</strong> / <span id="extra-total">0</span></div>
+  </div>
+</div>
+
+<!-- DSA SECTION -->
+<div class="section dsa">
+  <div class="section-header">
+    <div class="section-dot" style="background:#f97316"></div>
+    <div class="section-title">DSA — Data Structures & Algorithms</div>
+    <div class="section-count" id="dsa-section-count">0 / 0</div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Phase 1 — Core Data Structures</div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Arrays — sliding window, two pointers, prefix sum, kadane's algorithm</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Strings — pattern matching, palindromes, anagrams, substring problems</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Hashing — frequency maps, two-sum pattern, grouping anagrams</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Linked List — reversal, cycle detection (Floyd's), merge sorted lists, find middle</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Stack & Queue — monotonic stack, queue using stacks, next greater element</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Binary Search — on answer, rotated arrays, lower/upper bound</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Recursion — base case, recursive tree, understand call stack deeply</span><span class="item-tag tag-must">MUST</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Phase 2 — Trees</div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Binary Trees — inorder/preorder/postorder traversal (recursive + iterative)</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">BST — insert, delete, search, LCA, kth smallest, validate BST</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">BFS on trees — level order traversal, zigzag traversal, right side view</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Height, diameter, max path sum of binary tree</span><span class="item-tag tag-imp">IMP</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Phase 3 — Graphs (HIGH PRIORITY NEXT)</div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Graph representation — adjacency list vs matrix, directed vs undirected</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">BFS & DFS on graphs — traversal, connected components, cycle detection</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Topological sort — Kahn's algorithm (BFS), DFS-based</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Shortest path — Dijkstra's algorithm (weighted graphs)</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Union Find (Disjoint Set Union) — path compression, union by rank</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Flood fill, number of islands, rotten oranges type problems</span><span class="item-tag tag-must">MUST</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Phase 4 — Heaps & Advanced</div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Heap/Priority Queue — min heap, max heap, top K elements, kth largest</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Recursion + Backtracking — subsets, permutations, N-queens, sudoku solver</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Dynamic Programming basics — 0/1 knapsack, climbing stairs, LCS, LIS</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Tries — insert/search/prefix, implement from scratch</span><span class="item-tag tag-nice">BONUS</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Phase 5 — Interview Meta Skills</div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Time & space complexity analysis for every problem you solve</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Solve 2–3 LeetCode problems daily — Easy fast, Medium with thinking</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Revise old solved problems — spaced repetition, not just new problems</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Practice verbalizing your approach before coding (mock interview habit)</span><span class="item-tag tag-added">+ADDED</span></div>
+    <div class="item" data-section="dsa"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Know standard patterns: two pointer, sliding window, merge intervals, fast-slow pointer</span><span class="item-tag tag-must">MUST</span></div>
+  </div>
+</div>
+
+<!-- BACKEND SECTION -->
+<div class="section backend">
+  <div class="section-header">
+    <div class="section-dot" style="background:#3b82f6"></div>
+    <div class="section-title">Backend Engineering</div>
+    <div class="section-count" id="backend-section-count">0 / 0</div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">HTTP & API Design</div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">HTTP request/response cycle — headers, body, methods (GET/POST/PUT/PATCH/DELETE)</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Status codes — 200, 201, 204, 400, 401, 403, 404, 422, 500 and when to use each</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">REST principles — statelessness, idempotency, resource naming conventions</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Pagination — offset-based, cursor-based, when to use which</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Rate limiting — concept, token bucket, leaky bucket, implementation with Redis</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">CORS — why it exists, how to configure in FastAPI, preflight requests</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Cookies vs localStorage vs sessions — differences, security implications</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Authentication & Security</div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">JWT — structure (header.payload.signature), signing, expiry, where to store</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Access token + Refresh token pattern — why short-lived access tokens exist</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Password hashing — bcrypt, why plain text is catastrophic, salt rounds</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Email verification flow — token generation, link expiry, one-time use</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">OAuth 2.0 basics — authorization code flow, access token, use cases</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Common vulnerabilities — SQL injection, XSS, CSRF, how to prevent them</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Async Programming (FastAPI specific)</div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Event loop — what it is, how Python's asyncio works under the hood</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">async/await — when to use, what happens if you block inside async function</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Blocking vs non-blocking I/O — understand why async helps for DB/network calls</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Async SQLAlchemy — async sessions, lazy vs eager loading implications</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Background tasks — FastAPI BackgroundTasks, Celery basics, use cases</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">WebSockets — when to use over HTTP, basic implementation in FastAPI</span><span class="item-tag tag-nice">BONUS</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Architecture & Code Quality</div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Project structure — routers / services / repositories / schemas / models separation</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Dependency injection in FastAPI — Depends(), how to structure shared logic</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Config management — .env files, Pydantic Settings, never hardcode secrets</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Logging — structured logs, log levels (DEBUG/INFO/WARNING/ERROR), avoid print()</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Error handling — global exception handlers, custom HTTPException, meaningful errors</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Input validation — Pydantic schemas, validators, request/response model separation</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Middleware — request logging, timing, CORS — write at least one custom middleware</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Caching & Scalability</div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Redis fundamentals — strings, hashes, sets, TTL, use cases in backend</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Cache aside pattern — when to cache, cache invalidation, cache stampede</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Redis for sessions and rate limiting — practical implementation</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Message queues basics — concept of async job processing, why Celery/Redis queues exist</span><span class="item-tag tag-nice">BONUS</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Testing</div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Unit tests with pytest — fixtures, parametrize, testing business logic in isolation</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Integration tests — test API endpoints using TestClient in FastAPI</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Mocking — mock DB calls, external APIs in tests using unittest.mock or pytest-mock</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Test coverage — understand what % coverage means, aim for critical paths covered</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">DevOps & Deployment</div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Docker — Dockerfile, docker-compose, containers vs VMs, build your project in Docker</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Environment variables — .env, never commit secrets, use python-dotenv or Pydantic Settings</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Linux basics — file system, chmod, grep, curl, ps, top, tail -f logs</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">uvicorn/gunicorn — how they serve FastAPI, workers, ports, process model</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Deploy DevConnect publicly — Railway / Render / Fly.io (pick one and ship it)</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Git — branches, PRs, merge vs rebase, commit hygiene, .gitignore properly</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">CI/CD basics — GitHub Actions, run tests on push, auto-deploy pipeline</span><span class="item-tag tag-added">+ADDED</span></div>
+    <div class="item" data-section="backend"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Nginx basics — reverse proxy, serving static files, upstream to uvicorn</span><span class="item-tag tag-nice">BONUS</span></div>
+  </div>
+</div>
+
+<!-- SQL SECTION -->
+<div class="section sql">
+  <div class="section-header">
+    <div class="section-dot" style="background:#10b981"></div>
+    <div class="section-title">SQL & Database Design</div>
+    <div class="section-count" id="sql-section-count">0 / 0</div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Core SQL</div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">SELECT, WHERE, ORDER BY, LIMIT, OFFSET, DISTINCT — nail the basics cold</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">JOINs — INNER, LEFT, RIGHT, FULL OUTER — know which to use and why</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">GROUP BY + HAVING — aggregate functions: COUNT, SUM, AVG, MAX, MIN</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Subqueries — correlated subqueries, EXISTS, IN, scalar subqueries</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">CTEs (Common Table Expressions) — WITH clause, recursive CTEs</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Window functions — ROW_NUMBER(), RANK(), DENSE_RANK(), LEAD(), LAG(), PARTITION BY</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">String functions, date functions, CASE WHEN expressions</span><span class="item-tag tag-imp">IMP</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Database Design</div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Normalization — 1NF, 2NF, 3NF, understand denormalization tradeoffs</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Primary keys, Foreign keys — CASCADE delete/update, referential integrity</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">One-to-many, many-to-many relationships — junction tables, design from scratch</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">NULL handling — IS NULL, COALESCE, NULLIF, implications in JOINs</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Data types — choosing right types (VARCHAR vs TEXT, INT vs BIGINT, TIMESTAMP)</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Indexing & Performance</div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Indexes — what they are, B-tree index, when they help vs hurt (writes)</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Composite indexes — column order matters, selectivity, covering indexes</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">EXPLAIN / EXPLAIN ANALYZE — read query plan, identify seq scans, understand cost</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">N+1 problem — what it is, how it kills performance, how ORM eager loading fixes it</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Query optimization — avoid SELECT *, filter early, avoid functions on indexed columns</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Connection pooling — why it matters, SQLAlchemy pool settings, pgBouncer concept</span><span class="item-tag tag-must">MUST</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Transactions & Reliability</div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">ACID properties — Atomicity, Consistency, Isolation, Durability — explain each</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Transactions in practice — BEGIN / COMMIT / ROLLBACK, when to wrap operations</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Isolation levels — READ COMMITTED, REPEATABLE READ, SERIALIZABLE, dirty reads</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Deadlocks — what causes them, how to detect, prevention strategies</span><span class="item-tag tag-added">+ADDED</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Optimistic vs pessimistic locking — use cases, row-level locks in PostgreSQL</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Migrations & ORM (SQLAlchemy)</div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Alembic migrations — autogenerate, upgrade, downgrade, revision history</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">SQLAlchemy ORM — models, relationships, lazy vs eager loading (selectinload, joinedload)</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">When NOT to use ORM — complex reporting queries, bulk operations, raw SQL</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="sql"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Soft deletes — is_deleted flag vs actually deleting rows, tradeoffs</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+</div>
+
+<!-- EXTRAS SECTION -->
+<div class="section extra">
+  <div class="section-header">
+    <div class="section-dot" style="background:#a855f7"></div>
+    <div class="section-title">Extras — Internship Edge</div>
+    <div class="section-count" id="extra-section-count">0 / 0</div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Project Quality (DevConnect)</div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Deploy DevConnect publicly with a live URL — non-negotiable for credibility</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Write a README with architecture diagram, setup steps, and feature list</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Add metrics to your resume — "handles X requests/sec", "reduced query time by Y%"</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Clean commit history — meaningful messages, feature branches, not just "update" commits</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Be able to explain every line of code in your project — no black boxes</span><span class="item-tag tag-must">MUST</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Interview Prep</div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Prepare 5–7 behavioral answers using STAR format (situation/task/action/result)</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Practice "walk me through your project" out loud — clear, confident, 3-min version</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">System design basics — load balancer, database scaling, caching layer, CDN</span><span class="item-tag tag-imp">IMP</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Apply consistently — 3–5 applications per week minimum, track with a sheet</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">LinkedIn — updated, 500+ connections goal, post about your projects/learnings</span><span class="item-tag tag-added">+ADDED</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Cold email / DM to startup engineers — 10 personalized outreaches > 100 blind applications</span><span class="item-tag tag-added">+ADDED</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Target startups on AngelList / Wellfound / Internshala / YC job board — less competition</span><span class="item-tag tag-added">+ADDED</span></div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">AI-Assisted Development Habits</div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Design architecture first, then use AI to accelerate implementation — not reverse</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Always verify and debug AI-generated code — never blindly paste</span><span class="item-tag tag-must">MUST</span></div>
+    <div class="item" data-section="extra"><div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-text">Read official docs — FastAPI, SQLAlchemy, PostgreSQL docs directly, not only AI answers</span><span class="item-tag tag-must">MUST</span></div>
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom:8px">Items marked <span style="color:#f97316">MUST</span> are non-negotiable for any backend internship • <span style="color:#a855f7">+ADDED</span> items are beyond the ChatGPT conversation</div>
+  click any item to mark complete
+</footer>
+
+<script>
+  const STORAGE_KEY = 'internship_checklist_v1';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+  }
+  function saveState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function updateProgress() {
+    const sections = ['dsa', 'backend', 'sql', 'extra'];
+    sections.forEach(sec => {
+      const items = document.querySelectorAll(`.item[data-section="${sec}"]`);
+      const done = document.querySelectorAll(`.item[data-section="${sec}"].checked`);
+      const total = items.length;
+      const doneCount = done.length;
+      const pct = total ? (doneCount / total * 100) : 0;
+      document.getElementById(`${sec}-bar`).style.width = pct + '%';
+      document.getElementById(`${sec}-done`).textContent = doneCount;
+      document.getElementById(`${sec}-total`).textContent = total;
+      const sc = document.getElementById(`${sec}-section-count`);
+      if (sc) sc.textContent = `${doneCount} / ${total}`;
+    });
+  }
+
+  function init() {
+    const state = loadState();
+    const items = document.querySelectorAll('.item');
+    items.forEach((item, i) => {
+      const id = `item_${i}`;
+      item.dataset.id = id;
+      if (state[id]) item.classList.add('checked');
+      item.addEventListener('click', () => {
+        item.classList.toggle('checked');
+        const s = loadState();
+        s[id] = item.classList.contains('checked');
+        saveState(s);
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+
+  init();
+</script>
+</body>
+</html>
